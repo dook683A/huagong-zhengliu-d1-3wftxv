@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>化工原理 · 蒸馏第1题 · 连续精馏四问完整解析</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#eef2f7;color:#17212e;font:15px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:0 12px 34px}
+a{color:#1f6fd0}
+sub,sup{font-size:.72em;line-height:0}
+
+/* ---------- hero ---------- */
+.hero{margin:0 -12px 12px;padding:18px 18px 16px;border-radius:0 0 22px 22px;color:#fff;background:linear-gradient(135deg,#1a55b0 0%,#2a7fdc 55%,#3aa6d8 100%);box-shadow:0 8px 20px rgba(26,85,176,.22)}
+.kicker{font-size:11.5px;letter-spacing:.03em;opacity:.88;margin-bottom:6px}
+.hero h1{margin:0 0 6px;font-size:20px;line-height:1.34;font-weight:800}
+.hero .sub{margin:0 0 10px;font-size:12.5px;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.38);padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:700}
+
+/* ---------- toc ---------- */
+.toc{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.toc a{font-size:12px;background:#fff;border:1px solid #d5e2f0;border-radius:999px;padding:3px 10px;text-decoration:none;color:#1a5fb0;font-weight:700;box-shadow:0 1px 3px rgba(23,33,46,.05)}
+
+/* ---------- cards ---------- */
+.card,.qcard{background:#fff;border-radius:16px;padding:14px 14px 12px;margin:0 0 14px;box-shadow:0 2px 10px rgba(23,33,46,.06);border:1px solid #e3eaf3}
+.qcard{border-top:4px solid #2f7fd0}
+h2{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;font-size:17px;line-height:1.38;font-weight:800;color:#10243d}
+h2 .no{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 5px;border-radius:8px;background:#1f6fd0;color:#fff;font-size:14px;font-weight:800;flex:none}
+h2 .ans{display:inline-block;background:#e2f6ec;color:#0d7a52;border:1px solid #9fdcbd;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:800;white-space:nowrap}
+h2 .tt{flex:0 1 auto;min-width:0}
+h3{font-size:14.5px;margin:12px 0 6px;color:#12315a}
+
+p{margin:0 0 8px}
+.lead{font-size:14px;color:#33465c}
+ul.bl{margin:0;padding:0;list-style:none}
+ul.bl li{position:relative;padding-left:15px;margin:0 0 8px;font-size:14px}
+ul.bl li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:#2f7fd0}
+ul.given{margin:0;padding:0;list-style:none}
+ul.given li{position:relative;padding-left:15px;margin:0 0 6px;font-size:14px}
+ul.given li::before{content:"▸";position:absolute;left:0;top:0;color:#2f7fd0;font-weight:800}
+
+.step{display:flex;gap:8px;margin:0 0 8px}
+.step .k{flex:none;width:22px;height:22px;border-radius:50%;background:#e7f0fb;color:#1a5fb0;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.step .t{flex:1;min-width:0;font-size:14.2px}
+
+.formula{margin:8px 0 10px;padding:9px 6px;background:#f3f8fe;border:1px solid #d3e3f6;border-left:4px solid #2f7fd0;border-radius:8px;text-align:center;font-size:15.5px;line-height:2.2;color:#12315a;overflow-x:auto}
+.formula.sm{font-size:14px;line-height:2.05}
+.formula .row{display:block;white-space:normal}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.18;margin:0 .2em;font-size:.95em}
+.frac .num{border-bottom:1.3px solid currentColor;padding:0 .3em .08em}
+.frac .den{padding:.1em .3em 0}
+.ov{text-decoration:overline}
+
+.ok,.bad,.tip,.note{margin:9px 0 0;padding:8px 11px;border-radius:8px;font-size:13.6px;line-height:1.7}
+.ok{background:#eaf8f0;border-left:4px solid #16a36a}
+.tip{background:#fff7e2;border-left:4px solid #e8a91c}
+.bad{background:#fdeeec;border-left:4px solid #d9534f}
+.note{background:#f1f5f9;border-left:4px solid #94a3b8}
+
+.pill{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-right:4px;vertical-align:2px}
+.pill.alt{background:#efe9fd;color:#5b32b0;border:1px solid #c9b5f3}
+.pill.core{background:#e3f0fd;color:#14539e;border:1px solid #a9cdf5}
+.optblock{margin:10px 0 0;padding:9px 11px;border:1.5px dashed #c9b5f3;border-radius:10px;background:#faf8ff;font-size:13.5px;line-height:1.75}
+
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0 4px}
+table.tbl{width:100%;border-collapse:collapse;font-size:12.8px;line-height:1.55}
+table.tbl th,table.tbl td{border:1px solid #d9e3ee;padding:5px 6px;text-align:left;vertical-align:top;word-break:break-word}
+table.tbl th{background:#eef4fb;color:#20456f;font-weight:700}
+table.tbl td.c{text-align:center}
+
+/* ---------- figure ---------- */
+.fig{margin:10px 0 4px;padding:8px 6px 6px;background:#fff;border:1px solid #dbe5f0;border-radius:12px}
+.fig svg{display:block;width:100%;height:auto}
+.cap{margin:5px 0 0;text-align:center;font-size:12px;color:#5b6b7d;line-height:1.45}
+.legend{display:flex;flex-wrap:wrap;gap:3px 10px;justify-content:center;margin:6px 0 0;font-size:11.5px;color:#4d5f73}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;vertical-align:-1px}
+.legend i.ln{width:14px;height:0;border-top:2.5px solid;border-radius:0;vertical-align:3px}
+.qimg{display:block;width:100%;height:auto;border:1px solid #dbe5f0;border-radius:10px;margin:8px 0 4px}
+
+/* svg text styles */
+svg text{font-family:inherit}
+.g{stroke:#e2ebf5;stroke-width:.7;fill:none}
+.ax{stroke:#334155;stroke-width:1.3;fill:none}
+.dg{stroke:#8ea2b6;stroke-width:1;fill:none}
+.eq{stroke:#2563eb;stroke-width:1.9;fill:none}
+.ql{stroke:#16a34a;stroke-width:1.9;fill:none}
+.opm{stroke:#dc2626;stroke-width:1.6;fill:none;stroke-dasharray:5 3}
+.op{stroke:#e08a1e;stroke-width:2;fill:none}
+.stp{stroke:#7c3aed;stroke-width:1.7;fill:none}
+.stpd{stroke:#a78bfa;stroke-width:1.3;fill:none;stroke-dasharray:3 3}
+.rd{stroke:#94a3b8;stroke-width:.9;fill:none;stroke-dasharray:2 3}
+.vl{font-size:12.5px;font-weight:800;fill:#1e293b}
+.pl{font-size:10.5px;font-weight:800}
+.tk{font-size:8.5px;fill:#8ea0b3}
+.al{font-size:9px;fill:#7a8ea3}
+
+/* ---------- source box (公式出处 + 原图) ---------- */
+.srcbox{margin:12px 0 0;padding:8px 9px 7px;border:1px solid #d6e3f3;border-radius:11px;background:#f8fbff}
+.srchd{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12px;color:#14539e;line-height:1.45;margin-bottom:6px}
+.srchd .fid{font-size:10.5px;font-weight:800;background:#1f6fd0;color:#fff;border-radius:5px;padding:0 5px}
+.srchd .ft{font-weight:800}
+.srcrow{display:flex;flex-wrap:wrap;gap:6px}
+.th{width:70px;flex:none;display:block;border:0;padding:0;background:none;cursor:zoom-in;text-align:left;font:inherit;color:inherit}
+.th .box{display:block;width:70px;height:92px;border-radius:7px;overflow:hidden;border:1px solid #c7d7e8;background:#e8eef6}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th .tc{display:block;margin-top:3px;font-size:10px;line-height:1.3;color:#4a5c70}
+.srchint{font-size:11px;color:#7a8b9d;margin-top:5px}
+@media (max-width:380px){
+  .th{width:64px}
+  .th .box{width:64px;height:84px}
+  .th .tc{font-size:9.6px}
+}
+
+/* ---------- lightbox ---------- */
+#lb{position:fixed;inset:0;z-index:999;display:none;flex-direction:column;background:#080e17;padding:12px 10px 16px}
+#lb.on{display:flex}
+#lb .lbtop{display:flex;justify-content:space-between;align-items:center;color:#cdd9e6;font-size:12px;margin-bottom:6px}
+#lb .lbx{background:rgba(255,255,255,.15);border:0;color:#fff;font-size:18px;width:34px;height:34px;border-radius:50%;cursor:pointer;line-height:1}
+#lb img{flex:1;min-height:0;width:100%;object-fit:contain;border-radius:6px;background:#0c1420}
+#lb .lbcap{color:#dbe6f2;font-size:12.5px;text-align:center;margin-top:8px;line-height:1.45}
+
+.foot{margin:6px 2px 0;font-size:12px;color:#5b6b7d;line-height:1.65}
+.foot p{margin:0 0 6px}
+.foot b{color:#33465c}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">化工原理（下册）· 蒸馏作业 · 第 1 题</div>
+  <h1>连续精馏塔四问：露点进料、最小回流比、精馏段操作线、第二块理论板的气相</h1>
+  <p class="sub">物料衡算 → q 线 → R<sub>min</sub> → 操作线 → 逐板计算 · 零基础分步讲 · 每条公式都带复习站出处原图（点缩略图看整页）</p>
+  <div class="chips">
+    <span class="chip">x<sub>D</sub> = 0.9005</span>
+    <span class="chip">W = 57.8 kmol/h</span>
+    <span class="chip">x<sub>W</sub> = 0.0346</span>
+    <span class="chip">R<sub>min</sub> = 3.34</span>
+    <span class="chip">y = 0.8335x + 0.150</span>
+    <span class="chip">y<sub>2</sub> ≈ 0.833</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#s-su">速览</a>
+  <a href="#s-bu">补 · 零基础</a>
+  <a href="#s-ti">题</a>
+  <a href="#q1">① x<sub>D</sub>·W·x<sub>W</sub></a>
+  <a href="#q2">② R<sub>min</sub></a>
+  <a href="#q3">③ 操作线</a>
+  <a href="#q4">④ y<sub>2</sub></a>
+  <a href="#s-hui">汇总</a>
+  <a href="#s-keng">易错</a>
+  <a href="#s-src">出处</a>
+</nav>
+
+<!-- ============ 速览 ============ -->
+<section class="card" id="s-su">
+  <h2><span class="no">速</span>四个答案 &amp; 一句话思路</h2>
+  <p class="lead">一句话思路：先用<b>回收率</b>把 D·x<sub>D</sub> 算成 38 → 第 ① 问答完；<b>露点进料 q = 0</b> → q 线是一条水平线 y = 0.40 → 与平衡线交于 (0.25, 0.40) → 第 ② 问 R<sub>min</sub>；乘 1.5 得 R → 第 ③ 问操作线；全凝器 y<sub>1</sub> = x<sub>D</sub> → 平衡求 x<sub>1</sub> → 操作线求 y<sub>2</sub> → 第 ④ 问。</p>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th style="width:24%">问</th><th style="width:31%">答案</th><th>一句依据</th></tr>
+    <tr><td>① x<sub>D</sub>、W、x<sub>W</sub></td><td><b>x<sub>D</sub> = 0.9005</b>（≈0.90）<br><b>W = 57.8 kmol/h</b><br><b>x<sub>W</sub> = 0.0346</b></td><td>回收率 η<sub>D</sub> = Dx<sub>D</sub> ÷ (Fx<sub>F</sub>) = 0.95；再配 F = D + W、F x<sub>F</sub> = D x<sub>D</sub> + W x<sub>W</sub></td></tr>
+    <tr><td>② 最小回流比</td><td><b>R<sub>min</sub> = 3.34</b><br>（R = 1.5R<sub>min</sub> = 5.00）</td><td>q = 0 → y<sub>q</sub> = x<sub>F</sub> = 0.40；平衡反解 x<sub>q</sub> = 0.25；R<sub>min</sub> = (x<sub>D</sub> − y<sub>q</sub>) ÷ (y<sub>q</sub> − x<sub>q</sub>)</td></tr>
+    <tr><td>③ 精馏段操作线</td><td><b>y = 0.8335x + 0.150</b></td><td>斜率 R/(R+1)，截距 x<sub>D</sub>/(R+1)，恒过 (x<sub>D</sub>, x<sub>D</sub>)</td></tr>
+    <tr><td>④ 第二块理论板上上升的气相</td><td><b>y<sub>2</sub> ≈ 0.833</b>（0.8325）</td><td>y<sub>1</sub> = x<sub>D</sub> → 平衡求 x<sub>1</sub> = 0.8190 → 操作线求 y<sub>2</sub></td></tr>
+  </table></div>
+  <p class="note">本题全部是解析计算（α 直接给定、不用读图），答案唯一。小数位约定：中间量保留 4 位、最后再圆整。如果先把 x<sub>D</sub> 圆成 0.90 再往下算：R<sub>min</sub> = 3.33、y = 0.8333x + 0.150、y<sub>2</sub> = 0.832 —— 和上表只差第三位小数，考试写哪个都对。</p>
+</section>
+
+<!-- ============ 补 ============ -->
+<section class="card" id="s-bu">
+  <h2><span class="no">补</span>零基础补课：5 分钟看懂这道题在干嘛</h2>
+  <ul class="bl">
+    <li><b>精馏塔在干嘛：</b>塔中间进原料 F，塔顶出产品 D（轻组分 A 多），塔底出产品 W（A 少）。塔里真正干活的是两股<b>逆流</b>：塔顶回流往下走的液体 L，塔底再沸器烧出来往上走的蒸气 V。气液每碰一层，A 就多跑一点到蒸气里、B 多留一点在液体里 —— 板一层层叠起来，塔顶就能把 A 提得很浓。</li>
+    <li><b>全塔物料衡算（算账）：</b>把整座塔当一个黑箱：进去的只有 F，出来的只有 D 和 W → <b>总账 F = D + W</b>；对 A 单独记账 → <b>F x<sub>F</sub> = D x<sub>D</sub> + W x<sub>W</sub></b>。这是所有精馏大题的「第 (1) 问」起手式。</li>
+    <li><b>回收率 η<sub>D</sub>：</b>塔顶产品带走的 A 占进料里 A 的百分比：<b>η<sub>D</sub> = D x<sub>D</sub> ÷ (F x<sub>F</sub>)</b>。题给 0.95 → 进料 A 有 100 × 0.4 = 40 kmol/h，塔顶带走 0.95 × 40 = 38 → 又已知 D = 42.2 → x<sub>D</sub> 直接出来。注意：分母是「A 的量 F x<sub>F</sub>」，不是 F。</li>
+    <li><b>相对挥发度 α = 2 在说什么：</b>同一块理论板上气液达到平衡时，A 在气相里的分率 y 与 A 在液相里的分率 x 的关系：<b>y = αx ÷ [1 + (α − 1)x]</b>。α = 2 的意思是「蒸气里的 A 总比同一块板液体里的 A 浓」；α 越大越好分，α = 1 就分不开。</li>
+    <li><b>回流比 R 与精馏段操作线：</b>R = L ÷ D（回流液量 ÷ 塔顶产品量）。精馏段操作线 <b>y<sub>n+1</sub> = [R ÷ (R+1)]·x<sub>n</sub> + x<sub>D</sub> ÷ (R+1)</b>：它把「离开第 n 块板往下流的液体 x<sub>n</sub>」和「从第 n+1 块板升上来的蒸气 y<sub>n+1</sub>」连起来 —— 本质是塔顶那一段的物料衡算。画在 x–y 图上是一条直线：斜率 R/(R+1)，截距 x<sub>D</sub>/(R+1)，一定过 (x<sub>D</sub>, x<sub>D</sub>)。</li>
+    <li><b>进料热状态 q 与 q 线：</b>进料可能是冷液、泡点液、气液混合、露点蒸气、过热蒸气，用一个数 q 表示。q 线是一条<b>恒过 (x<sub>F</sub>, x<sub>F</sub>)</b> 的直线：y = [q ÷ (q−1)]x − x<sub>F</sub> ÷ (q−1)。<b>露点进料 = 进料刚好在露点温度、全是饱和蒸气 → q = 0</b> → 代进 q 线方程，含 q 的项全变 0 → <b>y = x<sub>F</sub> = 0.40：一条水平线</b>。</li>
+    <li><b>最小回流比 R<sub>min</sub>：</b>R 越小，操作线越贴近平衡线；小到操作线「顶住」平衡线（夹紧点，所需理论板数 → ∞）时的回流比就是 R<sub>min</sub>：<b>R<sub>min</sub> = (x<sub>D</sub> − y<sub>q</sub>) ÷ (y<sub>q</sub> − x<sub>q</sub>)</b>，其中 (x<sub>q</sub>, y<sub>q</sub>) 是 <b>q 线与平衡线的交点</b>。题目说「R 是最小回流比的 1.5 倍」→ R = 1.5 R<sub>min</sub>。</li>
+    <li><b>逐板计算（第 ④ 问）：</b>塔顶是<b>全凝器</b>，把升上来的蒸气全部冷凝 → 回流液和产品 D 组成相同 → <b>y<sub>1</sub> = x<sub>D</sub></b>（全凝器<b>不算</b>理论板）。第 1 块板：y<sub>1</sub> 是离开该板上升的蒸气，x<sub>1</sub> 是离开该板往下流的液体，两者平衡 → 用平衡式由 y<sub>1</sub> 求 x<sub>1</sub>；再让 x<sub>1</sub> 与从第 2 块板升上来的 y<sub>2</sub> 满足操作线 → 由 x<sub>1</sub> 求 y<sub>2</sub>。反复「平衡 ↔ 操作线」，就是逐板法。</li>
+  </ul>
+  <figure class="fig">
+    <svg viewBox="0 0 360 172" role="img" aria-label="连续精馏流程示意"><defs><marker id="arw" markerWidth="7" markerHeight="7" refX="5.6" refY="3.2" orient="auto"><path d="M0,0 L6.4,3.2 L0,6.4 z" fill="#7a8b9d"/></marker></defs><rect x="128" y="26" width="46" height="116" rx="12" fill="#f3f8ff" stroke="#2f7fd0" stroke-width="1.4"/><line x1="133" y1="42" x2="169" y2="42" stroke="#c7d7e8" stroke-width="0.9"/><line x1="133" y1="58" x2="169" y2="58" stroke="#c7d7e8" stroke-width="0.9"/><line x1="133" y1="74" x2="169" y2="74" stroke="#c7d7e8" stroke-width="0.9"/><line x1="133" y1="90" x2="169" y2="90" stroke="#c7d7e8" stroke-width="0.9"/><line x1="133" y1="106" x2="169" y2="106" stroke="#c7d7e8" stroke-width="0.9"/><line x1="133" y1="122" x2="169" y2="122" stroke="#c7d7e8" stroke-width="0.9"/><text x="134" y="52" font-size="8.6" font-weight="800" fill="#b45309">V ↑</text><text x="152" y="66" font-size="8.6" font-weight="800" fill="#14539e">L ↓</text><line x1="4" y1="80" x2="124" y2="80" stroke="#7a8b9d" stroke-width="1.5" marker-end="url(#arw)"/><text x="4" y="56" font-size="9.4" font-weight="800" fill="#8a5300">F = 100 kmol/h</text><text x="4" y="68" font-size="8.4" fill="#9a6a1f">x_F = 0.40 · 露点进料</text><text x="4" y="94" font-size="8.4" fill="#9a6a1f">q = 0（全是饱和蒸气）</text><path d="M151,26 V14 H190" fill="none" stroke="#7a8b9d" stroke-width="1.4"/><circle cx="200" cy="14" r="9.5" fill="#fff" stroke="#2f7fd0" stroke-width="1.3"/><line x1="209.5" y1="14" x2="230" y2="14" stroke="#7a8b9d" stroke-width="1.4" marker-end="url(#arw)"/><text x="124" y="10" font-size="8" fill="#5b6b7d" text-anchor="end">全凝器（不算理论板）</text><rect x="234" y="2" width="124" height="27" rx="7" fill="#eaf5ff" stroke="#4a9be0" stroke-width="1.1"/><text x="240" y="14" font-size="9.2" font-weight="800" fill="#14539e">D = 42.2 kmol/h</text><text x="240" y="25" font-size="8" fill="#356a9c">x_D = 0.9005（≈ 0.90）</text><path d="M200,23.5 V36 H177" fill="none" stroke="#4a9be0" stroke-width="1.3" marker-end="url(#arw)"/><text x="205" y="46" font-size="8.2" font-weight="700" fill="#14539e">L = R·D（回流）</text><path d="M151,142 V156 H186" fill="none" stroke="#7a8b9d" stroke-width="1.4"/><circle cx="196" cy="156" r="9.5" fill="#fff" stroke="#e0a03a" stroke-width="1.3"/><line x1="205.5" y1="156" x2="230" y2="156" stroke="#7a8b9d" stroke-width="1.4" marker-end="url(#arw)"/><text x="124" y="160" font-size="8" fill="#5b6b7d" text-anchor="end">再沸器（间接蒸汽加热）</text><rect x="234" y="142" width="124" height="27" rx="7" fill="#fff6e5" stroke="#e0a03a" stroke-width="1.1"/><text x="240" y="154" font-size="9.2" font-weight="800" fill="#8a5300">W = 57.8 kmol/h</text><text x="240" y="165" font-size="8" fill="#9a6a1f">x_W = 0.0346</text></svg>
+    <figcaption class="cap">图 0 · 连续精馏「一股进料、两股产品」：塔顶 D 含 A 多，塔底 W 含 A 少；塔顶全凝器不算理论板</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 题 ============ -->
+<section class="card" id="s-ti">
+  <h2><span class="no">题</span>原题 · 已知条件</h2>
+  <img class="qimg" src="assets/q.webp" alt="原题截图：蒸馏作业第1题">
+  <p class="cap" style="text-align:left">↑ 原题截图（手机可双指放大）</p>
+  <ul class="given">
+    <li>常压<b>连续精馏</b>，分离某二元液体混合物；原料中轻组分 A 含量 <b>x<sub>F</sub> = 0.4</b>（摩尔分率，下同），流量 <b>F = 100 kmol/h</b></li>
+    <li>进料热状态：<b>露点进料</b>（饱和蒸气，q = 0）</li>
+    <li>塔釜采用<b>间接蒸汽加热</b>（即塔底再沸器供热）</li>
+    <li>回流比：<b>R = 1.5 R<sub>min</sub></b></li>
+    <li>塔顶产品流量 <b>D = 42.2 kmol/h</b>；A 的<b>回收率 0.95</b></li>
+    <li>混合物相对挥发度 <b>α = 2</b></li>
+    <li><b>求</b>：① 塔顶产品组成 x<sub>D</sub>、塔底产品流量 W 及组成 x<sub>W</sub>；② 最小回流比；③ 精馏段操作线方程；④ 从塔顶数起的第二块理论板上上升的气相组成</li>
+  </ul>
+  <p class="note">题里所有组成都是<b>摩尔分率</b>、所有流量都是 <b>kmol/h</b>（跟「质量分数 / kg/h」的题不要混），全程不用换算。</p>
+</section>
+
+<!-- ============ 分问 1 ============ -->
+<section class="qcard" id="q1">
+  <h2><span class="no">1</span>塔顶组成 x<sub>D</sub>、塔底流量 W 与组成 x<sub>W</sub><span class="ans">x<sub>D</sub> = 0.9005 · W = 57.8 · x<sub>W</sub> = 0.0346</span></h2>
+  <div class="step"><span class="k">1</span><div class="t"><b>先把「回收率」翻译成 A 的量。</b>回收率的定义（教材 p.28 式(1-29)、课件 P13）：</div></div>
+  <div class="formula">
+    <span class="row">η<sub>D</sub> = <span class="frac"><span class="num">D x<sub>D</sub></span><span class="den">F x<sub>F</sub></span></span> × 100% = 0.95</span>
+  </div>
+  <div class="step"><span class="k">2</span><div class="t"><b>进料里 A 有多少：</b>F x<sub>F</sub> = 100 × 0.40 = 40 kmol/h。</div></div>
+  <div class="step"><span class="k">3</span><div class="t"><b>塔顶 D 带走的 A：</b>把回收率式两边乘 F x<sub>F</sub>：D x<sub>D</sub> = 0.95 × 40 = <b>38 kmol/h</b>。</div></div>
+  <div class="step"><span class="k">4</span><div class="t"><b>求 x<sub>D</sub>：</b>分子「D x<sub>D</sub>」上一步算出 38 kmol/h，分母 D 题目给了 42.2 kmol/h → 两者相除。</div></div>
+  <div class="formula">
+    <span class="row">x<sub>D</sub> = <span class="frac"><span class="num">D x<sub>D</sub></span><span class="den">D</span></span> = <span class="frac"><span class="num">38</span><span class="den">42.2</span></span> = 0.9005 ≈ <b>0.90</b></span>
+  </div>
+  <div class="step"><span class="k">5</span><div class="t"><b>总物料衡算求 W：</b>进去 100，出来 D + W → W = F − D。</div></div>
+  <div class="formula">
+    <span class="row">W = F − D = 100 − 42.2 = <b>57.8 kmol/h</b></span>
+  </div>
+  <div class="step"><span class="k">6</span><div class="t"><b>A 的衡算求 x<sub>W</sub>：</b>进料的 A 40，塔顶带走 38，剩下 2 全在塔底液 W 里。</div></div>
+  <div class="formula">
+    <span class="row">W x<sub>W</sub> = F x<sub>F</sub> − D x<sub>D</sub></span>
+    <span class="row">= 100 × 0.40 − 38 = 2.0（kmol/h）</span>
+    <span class="row">x<sub>W</sub> = <span class="frac"><span class="num">W x<sub>W</sub></span><span class="den">W</span></span> = <span class="frac"><span class="num">2.0</span><span class="den">57.8</span></span> = <b>0.0346</b></span>
+  </div>
+  <div class="ok"><b>✓ 复核（进 = 出）</b>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th style="width:28%">项目</th><th>进料 F</th><th>塔顶 D</th><th>塔底 W</th><th>合计</th></tr>
+      <tr><td>总摩尔流量 kmol/h</td><td>100</td><td>42.2</td><td>57.8</td><td>42.2 + 57.8 = 100 ✓</td></tr>
+      <tr><td>A 的量 kmol/h</td><td>100 × 0.40 = 40</td><td>42.2 × 0.9005 = 38.0</td><td>57.8 × 0.0346 = 2.0</td><td>38.0 + 2.0 = 40 ✓</td></tr>
+    </table></div>
+  </div>
+
+  <div class="optblock"><span class="pill alt">核验 · 选做</span><b>用采出率式验一遍</b><br>
+  复习站 dist-6 还给了采出率：<br>
+  <span class="frac"><span class="num">D</span><span class="den">F</span></span> = <span class="frac"><span class="num">x<sub>F</sub> − x<sub>W</sub></span><span class="den">x<sub>D</sub> − x<sub>W</sub></span></span> → 代 x<sub>W</sub> = 0.0346、x<sub>D</sub> = 0.9005 得 (0.40 − 0.0346) ÷ (0.9005 − 0.0346) = 0.3654 ÷ 0.8659 = 0.4220 = 42.2 ÷ 100 ✓<br>
+  说明：这条式子本来是用来「求 x<sub>W</sub>」的，但本题给的是回收率不是 x<sub>W</sub>，所以正经做法是上面第 1~6 步。</div>
+
+  <div class="tip"><b>为什么先算 D x<sub>D</sub>、而不是一上来就设未知数列方程？</b>回收率 η<sub>D</sub> 的定义「一句话」就把 D x<sub>D</sub> 直接定死（= η<sub>D</sub> F x<sub>F</sub>）；未知量只剩 x<sub>D</sub>、W、x<sub>W</sub> 三个，而总衡算 + A 衡算正好两式 → 一步一个。列方程组的解法也完全一样，只是多写两行。</div>
+
+  <div class="srcbox">
+    <div class="srchd"><span class="fid">dist-f1</span><span class="ft">全塔物料衡算 F = D + W、F x<sub>F</sub> = D x<sub>D</sub> + W x<sub>W</sub> 与回收率 η<sub>D</sub> = Dx<sub>D</sub> ÷ (Fx<sub>F</sub>)</span></div>
+    <div class="srcrow">
+      <button type="button" class="th" data-img="IMG_9602" data-cap="教材 p.28 · 1.5.2 物料衡算和操作线：式(1-28) F = D + W；式(1-28a) Fx_F = Dx_D + Wx_W；式(1-29) 塔顶易挥发组分回收率 = Dx_D/(Fx_F)×100%；式(1-29a) 塔底难挥发组分回收率">
+        <span class="box"><img src="assets/thumbs/book/IMG_9602.webp" data-full="assets/book/IMG_9602.webp" data-k="IMG_9602" alt="教材 p.28 全塔物料衡算与回收率"></span>
+        <span class="tc">教材 p.28<br>式(1-28)(1-29)</span>
+      </button>
+      <button type="button" class="th" data-img="p13" data-cap="课件 P13 · 物料衡算和操作线：F = D + W（全塔物料衡算）、F·x_F = D·x_D + W·x_W（轻组分物料衡算）；塔顶易挥发组分回收率 η_D = D·x_D/(F·x_F)×100%">
+        <span class="box"><img src="assets/thumbs/pdf/p13.webp" data-full="assets/pdf/p13.webp" data-k="p13" alt="课件 P13 物料衡算与回收率"></span>
+        <span class="tc">课件 P13<br>衡算 + 回收率</span>
+      </button>
+    </div>
+    <div class="srchint">👆 点缩略图看整页原图（可双指放大）</div>
+  </div>
+</section>
+
+<!-- ============ 分问 2 ============ -->
+<section class="qcard" id="q2">
+  <h2><span class="no">2</span>最小回流比 R<sub>min</sub><span class="ans">R<sub>min</sub> = 3.34（R = 5.00）</span></h2>
+  <div class="step"><span class="k">1</span><div class="t"><b>先定 q：</b>题说「露点进料」= 进料刚好在露点（开始冷凝的温度）、<b>全部是饱和蒸气</b> → <b>q = 0</b>。（五类进料对照见下表，别和「泡点 / 饱和液体 q = 1」搞混。）</div></div>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th style="width:30%">进料热状态</th><th style="width:16%">q 值</th><th>q 线长什么样</th></tr>
+    <tr><td>过冷液体</td><td>q &gt; 1</td><td>过 (x<sub>F</sub>, x<sub>F</sub>) 往右上陡升（斜率 q/(q−1) &gt; 1）</td></tr>
+    <tr><td>泡点液（饱和液体）</td><td>q = 1</td><td>竖直线 x = x<sub>F</sub></td></tr>
+    <tr><td>气液混合</td><td>0 &lt; q &lt; 1</td><td>斜率 q/(q−1) &lt; 0 → 往左上斜</td></tr>
+    <tr><td><b>露点蒸气（饱和蒸气）← 本题</b></td><td><b>q = 0</b></td><td><b>水平线 y = x<sub>F</sub> = 0.40</b></td></tr>
+    <tr><td>过热蒸气</td><td>q &lt; 0</td><td>斜率 0 &lt; q/(q−1) &lt; 1 → 往左下斜</td></tr>
+  </table></div>
+  <div class="step"><span class="k">2</span><div class="t"><b>写 q 线方程（教材 p.35 式(1-43)、课件 P21/P22）：</b>把 q = 0 代进去，看它变成什么。</div></div>
+  <div class="formula">
+    <span class="row">y = <span class="frac"><span class="num">q</span><span class="den">q − 1</span></span> x − <span class="frac"><span class="num">x<sub>F</sub></span><span class="den">q − 1</span></span></span>
+    <span class="row">= <span class="frac"><span class="num">0</span><span class="den">−1</span></span> x − <span class="frac"><span class="num">0.40</span><span class="den">−1</span></span> = 0 · x + 0.40 = <b>0.40</b></span>
+  </div>
+  <div class="step"><span class="k">3</span><div class="t"><b>所以 q 线是水平线 y = 0.40</b>，恒过 (x<sub>F</sub>, x<sub>F</sub>) = (0.40, 0.40)，向右延伸到平衡线。</div></div>
+  <div class="step"><span class="k">4</span><div class="t"><b>求 q 线与平衡线的交点 (x<sub>q</sub>, y<sub>q</sub>)：</b>交点在平衡线上，所以 y<sub>q</sub> = 0.40 已知，只要用它反解 x<sub>q</sub>。平衡式 y = αx ÷ [1 + (α−1)x] 的反解式是 <b>x = y ÷ [α − (α−1)y]</b>：</div></div>
+  <div class="formula">
+    <span class="row">x<sub>q</sub> = <span class="frac"><span class="num">y<sub>q</sub></span><span class="den">α − (α − 1) y<sub>q</sub></span></span> = <span class="frac"><span class="num">0.40</span><span class="den">2 − 1 × 0.40</span></span></span>
+    <span class="row">= <span class="frac"><span class="num">0.40</span><span class="den">1.60</span></span> = <b>0.25</b></span>
+  </div>
+  <div class="step"><span class="k">5</span><div class="t"><b>套最小回流比公式（教材 p.41 式(1-45) 变形、课件 P29 斜率法）：</b>把 (x<sub>q</sub>, y<sub>q</sub>) = (0.25, 0.40) 和 x<sub>D</sub> = 0.9005 代入。</div></div>
+  <div class="formula">
+    <span class="row">R<sub>min</sub> = <span class="frac"><span class="num">x<sub>D</sub> − y<sub>q</sub></span><span class="den">y<sub>q</sub> − x<sub>q</sub></span></span> = <span class="frac"><span class="num">0.9005 − 0.40</span><span class="den">0.40 − 0.25</span></span></span>
+    <span class="row">= <span class="frac"><span class="num">0.5005</span><span class="den">0.150</span></span> = <b>3.3365 ≈ 3.34</b></span>
+  </div>
+  <div class="step"><span class="k">6</span><div class="t"><b>操作回流比：</b>R = 1.5 R<sub>min</sub> = 1.5 × 3.3365 = 5.0047 ≈ <b>5.00</b>。</div></div>
+  <div class="ok"><b>✓ 答案：</b>R<sub>min</sub> ≈ 3.34；实际操作回流比 R ≈ 5.00。</div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 340 352" role="img" aria-label="x-y 图求最小回流比"><line class="g" x1="68.8" y1="310.0" x2="68.8" y2="42.0"/><line class="g" x1="42.0" y1="283.2" x2="310.0" y2="283.2"/><line class="g" x1="95.6" y1="310.0" x2="95.6" y2="42.0"/><line class="g" x1="42.0" y1="256.4" x2="310.0" y2="256.4"/><line class="g" x1="122.4" y1="310.0" x2="122.4" y2="42.0"/><line class="g" x1="42.0" y1="229.6" x2="310.0" y2="229.6"/><line class="g" x1="149.2" y1="310.0" x2="149.2" y2="42.0"/><line class="g" x1="42.0" y1="202.8" x2="310.0" y2="202.8"/><line class="g" x1="176.0" y1="310.0" x2="176.0" y2="42.0"/><line class="g" x1="42.0" y1="176.0" x2="310.0" y2="176.0"/><line class="g" x1="202.8" y1="310.0" x2="202.8" y2="42.0"/><line class="g" x1="42.0" y1="149.2" x2="310.0" y2="149.2"/><line class="g" x1="229.6" y1="310.0" x2="229.6" y2="42.0"/><line class="g" x1="42.0" y1="122.4" x2="310.0" y2="122.4"/><line class="g" x1="256.4" y1="310.0" x2="256.4" y2="42.0"/><line class="g" x1="42.0" y1="95.6" x2="310.0" y2="95.6"/><line class="g" x1="283.2" y1="310.0" x2="283.2" y2="42.0"/><line class="g" x1="42.0" y1="68.8" x2="310.0" y2="68.8"/><line class="ax" x1="42.0" y1="310.0" x2="42.0" y2="42.0"/><line class="ax" x1="42.0" y1="310.0" x2="310.0" y2="310.0"/><line class="dg" x1="42.0" y1="310.0" x2="310.0" y2="42.0"/><text class="tk" x="38.0" y="259.4" text-anchor="end">0.2</text><text class="tk" x="38.0" y="152.2" text-anchor="end">0.6</text><text class="tk" x="202.8" y="321.0" text-anchor="middle">0.6</text><text class="tk" x="38.0" y="98.6" text-anchor="end">0.8</text><text class="tk" x="256.4" y="321.0" text-anchor="middle">0.8</text><text class="tk" x="38.0" y="45.0" text-anchor="end">1</text><text class="tk" x="310.0" y="321.0" text-anchor="middle">1</text><text x="149.2" y="321.0" text-anchor="middle" font-size="9" font-weight="800" fill="#15803d">x_F</text><text x="109.0" y="321.0" text-anchor="middle" font-size="9" font-weight="800" fill="#15803d">x_q</text><text x="283.3" y="321.0" text-anchor="middle" font-size="9" font-weight="800" fill="#b45309">x_D</text><text x="38.0" y="205.8" text-anchor="end" font-size="9" font-weight="800" fill="#15803d">y_q</text><text class="al" x="176.0" y="340.0" text-anchor="middle">x（液相中 A 的摩尔分率）</text><text class="al" x="12" y="176" transform="rotate(-90 12 176)" text-anchor="middle">y（气相中 A 的摩尔分率）</text><polyline class="eq" points="42.0,310.0 47.4,299.5 52.7,289.4 58.1,279.7 63.4,270.3 68.8,261.3 74.2,252.6 79.5,244.2 84.9,236.1 90.2,228.2 95.6,220.7 101.0,213.3 106.3,206.3 111.7,199.4 117.0,192.8 122.4,186.3 127.8,180.1 133.1,174.0 138.5,168.1 143.8,162.4 149.2,156.9 154.6,151.5 159.9,146.2 165.3,141.1 170.6,136.2 176.0,131.3 181.4,126.6 186.7,122.1 192.1,117.6 197.4,113.2 202.8,109.0 208.2,104.9 213.5,100.8 218.9,96.9 224.2,93.0 229.6,89.3 235.0,85.6 240.3,82.0 245.7,78.5 251.0,75.1 256.4,71.8 261.8,68.5 267.1,65.3 272.5,62.2 277.8,59.1 283.2,56.1 288.6,53.2 293.9,50.3 299.3,47.5 304.6,44.7 310.0,42.0"/><line class="ql" x1="42.0" y1="202.8" x2="149.2" y2="202.8"/><line class="op" x1="42.0" y1="269.8" x2="283.3" y2="68.7"/><line class="opm" x1="283.3" y1="68.7" x2="109.0" y2="202.8"/><circle cx="149.2" cy="202.8" r="3.4" fill="#16a34a" stroke="#fff" stroke-width="1.2"/><circle cx="109.0" cy="202.8" r="4.2" fill="#16a34a" stroke="#fff" stroke-width="1.4"/><circle cx="283.3" cy="68.7" r="4.4" fill="#e08a1e" stroke="#fff" stroke-width="1.4"/><text class="pl" x="96.0" y="196.8" text-anchor="middle" fill="#15803d">d</text><text class="pl" x="291.3" y="83.7" text-anchor="middle" fill="#8a5300">a</text><text x="50.0" y="159.9" font-size="8.4" font-weight="700" fill="#2563eb">平衡线</text><text x="47.4" y="197.8" font-size="8.4" font-weight="700" fill="#15803d">q 线</text><text x="127.8" y="133.1" font-size="8.4" font-weight="700" fill="#c02626">R<tspan font-size="6.5" dy="2">min</tspan><tspan dy="-2"> 线</tspan></text><rect x="162" y="212" width="142" height="60" rx="7" fill="#fbfdff" stroke="#d6e3f3" stroke-width="1"/><text x="168" y="227" font-size="8.4" font-weight="700" fill="#15803d">d：q 线 × 平衡线的交点</text><text x="168" y="242" font-size="8.4" fill="#12315a">(x<tspan font-size="6.4" dy="1.8">q</tspan><tspan dy="-1.8">, y</tspan><tspan font-size="6.4" dy="1.8">q</tspan><tspan dy="-1.8">) = (0.25, 0.40)</tspan></text><text x="168" y="257" font-size="8.4" font-weight="700" fill="#12315a">R<tspan font-size="6.4" dy="1.8">min</tspan><tspan dy="-1.8"> = 0.5005 ÷ 0.15 = 3.34</tspan></text></svg>
+    <figcaption class="cap">图 1 · 求最小回流比：露点进料 q = 0 → q 线是水平线 y = 0.40 → 与平衡线交于 d (x<sub>q</sub> = 0.25, y<sub>q</sub> = 0.40)；连 a(x<sub>D</sub>, x<sub>D</sub>) 与 d，斜率 = R<sub>min</sub> ÷ (R<sub>min</sub> + 1) = 0.769 → R<sub>min</sub> = 3.34</figcaption>
+    <div class="legend">
+      <span><i class="ln" style="border-color:#2563eb"></i>平衡线 y = 2x ÷ (1 + x)</span>
+      <span><i class="ln" style="border-color:#8ea2b6"></i>对角线 y = x</span>
+      <span><i class="ln" style="border-color:#16a34a"></i>q 线（y = 0.40）</span>
+      <span><i class="ln" style="border-color:#dc2626"></i>最小回流比线（斜率 0.769）</span>
+      <span><i class="ln" style="border-color:#e08a1e"></i>精馏段操作线（R = 5.00）</span>
+    </div>
+  </figure>
+
+  <div class="optblock"><span class="pill alt">核验 · 选做</span><b>按教材 p.42 式(1-48)「饱和蒸气进料」的解析式复算 R<sub>min</sub>：</b><br>
+  R<sub>min</sub> = <span class="frac"><span class="num">1</span><span class="den">α − 1</span></span> · [ <span class="frac"><span class="num">α x<sub>D</sub></span><span class="den">y<sub>F</sub></span></span> − <span class="frac"><span class="num">1 − x<sub>D</sub></span><span class="den">1 − y<sub>F</sub></span></span> ] − 1 = (2 × 0.9005 ÷ 0.40 − 0.0995 ÷ 0.60) − 1 = (4.5024 − 0.1658) − 1 = <b>3.3365</b> ✓<br>
+  和斜率法完全一致。复习站 dist-10 的「必考核心」只列 R<sub>min</sub> = (x<sub>D</sub> − y<sub>q</sub>) ÷ (y<sub>q</sub> − x<sub>q</sub>)，考试按斜率法写就行；式(1-48) 可以用来验算。</div>
+
+  <div class="tip"><b>为什么 (x<sub>q</sub>, y<sub>q</sub>) 一定在平衡线上？</b>R<sub>min</sub> 时精馏段操作线刚好被「夹」在平衡线上（夹紧点，理论板数 → ∞）。夹紧点既要满足操作线（过 (x<sub>D</sub>, x<sub>D</sub>)），又要满足 q 线，还要落在平衡线上 —— 所以就是「q 线 与 平衡线 的交点」。把它代进操作线 y = [R/(R+1)]x + x<sub>D</sub>/(R+1)，解出来的 R 就是 R<sub>min</sub> = (x<sub>D</sub> − y<sub>q</sub>) ÷ (y<sub>q</sub> − x<sub>q</sub>)。</div>
+
+  <div class="srcbox">
+    <div class="srchd"><span class="fid">dist-f3</span><span class="ft">q 线方程 y = [q ÷ (q−1)]x − x<sub>F</sub> ÷ (q−1) 与露点进料 q = 0（水平线 y = x<sub>F</sub>）</span></div>
+    <div class="srcrow">
+      <button type="button" class="th" data-img="IMG_9609" data-cap="教材 p.35 · 式(1-43) q 线方程 y = q/(q−1)·x − x_F/(q−1)，恒过 (x_F, x_F)；图 1-21 进料热状态对 q 线及操作线的影响（q = 0 为水平线）">
+        <span class="box"><img src="assets/thumbs/book/IMG_9609.webp" data-full="assets/book/IMG_9609.webp" data-k="IMG_9609" alt="教材 p.35 q 线方程"></span>
+        <span class="tc">教材 p.35<br>式(1-43) q 线</span>
+      </button>
+      <button type="button" class="th" data-img="p21" data-cap="课件 P21 · 进料热状态：饱和汽相（露点）q = 0 → L′ = L、V′ = V − F；下半页：q 线方程 y = q/(q−1)·x − 1/(q−1)·x_F，恒过 (x_F, x_F)">
+        <span class="box"><img src="assets/thumbs/pdf/p21.webp" data-full="assets/pdf/p21.webp" data-k="p21" alt="课件 P21 露点进料 q=0"></span>
+        <span class="tc">课件 P21<br>q = 0 露点</span>
+      </button>
+      <button type="button" class="th" data-img="p22" data-cap="课件 P22 · q 线方程五种进料状态示意图：q = 0 是水平线（手写：x_F = 0.4、y = 0.4）；q 线与相平衡线的交点是最小回流比对应的 (x_q, y_q)">
+        <span class="box"><img src="assets/thumbs/pdf/p22.webp" data-full="assets/pdf/p22.webp" data-k="p22" alt="课件 P22 q线五种情况"></span>
+        <span class="tc">课件 P22<br>q = 0 水平线</span>
+      </button>
+    </div>
+    <div class="srchint">👆 点缩略图看整页原图（可双指放大）</div>
+  </div>
+
+  <div class="srcbox">
+    <div class="srchd"><span class="fid">dist-f4</span><span class="ft">最小回流比 R<sub>min</sub> = (x<sub>D</sub> − y<sub>q</sub>) ÷ (y<sub>q</sub> − x<sub>q</sub>)，(x<sub>q</sub>, y<sub>q</sub>) 是 q 线与平衡线的交点</span></div>
+    <div class="srcrow">
+      <button type="button" class="th" data-img="IMG_9612" data-cap="教材 p.41 · 2. 最小回流比：作图法 式(1-45) R_min/(R_min+1) = (x_D − y_q)/(x_D − x_q)；页边手写 R_min = (x_D − y_q)/(y_q − x_q)；图 1-24 夹紧点 d">
+        <span class="box"><img src="assets/thumbs/book/IMG_9612.webp" data-full="assets/book/IMG_9612.webp" data-k="IMG_9612" alt="教材 p.41 最小回流比"></span>
+        <span class="tc">教材 p.41<br>式(1-45) + 手写</span>
+      </button>
+      <button type="button" class="th" data-img="IMG_9613" data-cap="教材 p.42 · (2) 解析法：式(1-46) 一般式；式(1-47) 饱和液体进料；式(1-48) 饱和蒸气进料（y_q = y_F）">
+        <span class="box"><img src="assets/thumbs/book/IMG_9613.webp" data-full="assets/book/IMG_9613.webp" data-k="IMG_9613" alt="教材 p.42 解析式1-46~1-48"></span>
+        <span class="tc">教材 p.42<br>式(1-46)~(1-48)</span>
+      </button>
+      <button type="button" class="th" data-img="p29" data-cap="课件 P29 · 2、最小回流比 R_min：斜率法 R_min/(R_min+1) = (x_D − y_q)/(x_D − x_q) → R_min = (x_D − y_q)/(y_q − x_q)；夹紧点 d；适宜回流比 R = (1.1~2)R_min">
+        <span class="box"><img src="assets/thumbs/pdf/p29.webp" data-full="assets/pdf/p29.webp" data-k="p29" alt="课件 P29 最小回流比"></span>
+        <span class="tc">课件 P29<br>斜率法 R<sub>min</sub></span>
+      </button>
+    </div>
+    <div class="srchint">👆 点缩略图看整页原图（可双指放大）</div>
+  </div>
+</section>
+
+<!-- ============ 分问 3 ============ -->
+<section class="qcard" id="q3">
+  <h2><span class="no">3</span>精馏段操作线方程<span class="ans">y = 0.8335x + 0.150</span></h2>
+  <div class="step"><span class="k">1</span><div class="t"><b>拿出上一问的 R：</b>R = 5.0047（用没圆整的值，误差不滚雪球）。</div></div>
+  <div class="step"><span class="k">2</span><div class="t"><b>算斜率</b>（教材 p.29 式(1-32)、课件 P15 标的就是「斜率」「截距」）：</div></div>
+  <div class="formula">
+    <span class="row"><span class="frac"><span class="num">R</span><span class="den">R + 1</span></span> = <span class="frac"><span class="num">5.0047</span><span class="den">6.0047</span></span> = <b>0.8335</b></span>
+  </div>
+  <div class="step"><span class="k">3</span><div class="t"><b>算截距：</b></div></div>
+  <div class="formula">
+    <span class="row"><span class="frac"><span class="num">x<sub>D</sub></span><span class="den">R + 1</span></span> = <span class="frac"><span class="num">0.9005</span><span class="den">6.0047</span></span> = <b>0.1500</b></span>
+  </div>
+  <div class="step"><span class="k">4</span><div class="t"><b>拼成方程：</b></div></div>
+  <div class="formula">
+    <span class="row">y<sub>n+1</sub> = <span class="frac"><span class="num">R</span><span class="den">R + 1</span></span> x<sub>n</sub> + <span class="frac"><span class="num">x<sub>D</sub></span><span class="den">R + 1</span></span></span>
+    <span class="row">= 0.8335x<sub>n</sub> + 0.150</span>
+    <span class="row">即 <b>y = 0.8335x + 0.150</b></span>
+  </div>
+  <div class="ok"><b>✓ 自检（必做，3 秒）：</b>把 x = x<sub>D</sub> = 0.9005 代进去：0.8335 × 0.9005 + 0.150 = 0.7506 + 0.150 = <b>0.9005 = x<sub>D</sub></b> ✓ —— 说明这条直线确实过 (x<sub>D</sub>, x<sub>D</sub>)。不管 R 取多少，精馏段操作线都绕 (x<sub>D</sub>, x<sub>D</sub>) 这个「锚点」转，所以算完一定要代 x<sub>D</sub> 验一次。</div>
+  <div class="tip"><b>斜率和截距分别在说什么：</b>斜率 R/(R+1) &lt; 1 —— R 越大斜率越接近 1（操作线越贴近对角线、越远离平衡线，分离越容易，但蒸气量 V = (R+1)D 越大、越费热）；截距 x<sub>D</sub>/(R+1) —— R 越大截距越小。
+  <br><b>如果先把 x<sub>D</sub> 圆成 0.90、R = 5.0：</b>y = (5 ÷ 6)x + 0.90 ÷ 6 = 0.8333x + 0.150，和上面只差万分之几。</div>
+
+  <div class="srcbox">
+    <div class="srchd"><span class="fid">dist-f5</span><span class="ft">精馏段操作线 y<sub>n+1</sub> = [R ÷ (R+1)]·x<sub>n</sub> + x<sub>D</sub> ÷ (R+1)；R = L ÷ D、L = RD、V = (R+1)D</span></div>
+    <div class="srcrow">
+      <button type="button" class="th" data-img="IMG_9603" data-cap="教材 p.29 · 精馏段操作线：式(1-30) V = L + D、式(1-30a) Vy_{n+1} = Lx_n + Dx_D、式(1-31)→(1-32) y_{n+1} = R/(R+1)·x_n + 1/(R+1)·x_D；图 1-15">
+        <span class="box"><img src="assets/thumbs/book/IMG_9603.webp" data-full="assets/book/IMG_9603.webp" data-k="IMG_9603" alt="教材 p.29 精馏段操作线"></span>
+        <span class="tc">教材 p.29<br>式(1-30)~(1-32)</span>
+      </button>
+      <button type="button" class="th" data-img="p15" data-cap="课件 P15 · 精馏操作线方程：y_{n+1} = R/(R+1)·x_n + x_D/(R+1)，标出斜率 R/(R+1)、截距 x_D/(R+1)、恒过点 (x_D, x_D)">
+        <span class="box"><img src="assets/thumbs/pdf/p15.webp" data-full="assets/pdf/p15.webp" data-k="p15" alt="课件 P15 操作线斜率截距"></span>
+        <span class="tc">课件 P15<br>斜率 · 截距</span>
+      </button>
+      <button type="button" class="th" data-img="p14" data-cap="课件 P14 · 回流比 R = L/D；L = RD；V = L + D = (R+1)D；y = (L/V)x + (D/V)x_D = R/(R+1)·x + x_D/(R+1)">
+        <span class="box"><img src="assets/thumbs/pdf/p14.webp" data-full="assets/pdf/p14.webp" data-k="p14" alt="课件 P14 回流比"></span>
+        <span class="tc">课件 P14<br>R = L/D</span>
+      </button>
+    </div>
+    <div class="srchint">👆 点缩略图看整页原图（可双指放大）</div>
+  </div>
+</section>
+
+<!-- ============ 分问 4 ============ -->
+<section class="qcard" id="q4">
+  <h2><span class="no">4</span><span class="tt">从塔顶数起的第二块理论板上上升的气相组成</span><span class="ans">y<sub>2</sub> ≈ 0.833</span></h2>
+  <p class="lead"><b>先把三件事说死（不然下标一定乱）：</b></p>
+  <ul class="bl">
+    <li><b>① 全凝器不算理论板。</b>塔顶蒸气被全部冷凝，回流液和产品 D 组成一样 → <b>y<sub>1</sub> = x<sub>D</sub></b>；「第 1 块理论板」是塔顶往下数的第一块塔板。分凝器、再沸器才算一块，全凝器不算。</li>
+    <li><b>② 同一块板上：离开该板上升的蒸气 y<sub>n</sub> 与离开该板下流的液体 x<sub>n</sub> 互成平衡</b> → 用平衡式 y = αx ÷ [1 + (α−1)x] 互相换算。</li>
+    <li><b>③ 相邻两块板之间：x<sub>n</sub> 与 y<sub>n+1</sub> 满足操作线</b> → y<sub>n+1</sub> = 0.8335 x<sub>n</sub> + 0.150。</li>
+  </ul>
+  <div class="step"><span class="k">1</span><div class="t"><b>全凝器给出 y<sub>1</sub>：</b>离开第 1 块理论板往上走、进冷凝器的蒸气组成就是塔顶产品组成 → <b>y<sub>1</sub> = x<sub>D</sub> = 0.9005</b>。</div></div>
+  <div class="step"><span class="k">2</span><div class="t"><b>用平衡式由 y<sub>1</sub> 求 x<sub>1</sub>（第 1 块板上下流的液体）：</b>要把正解式反过来解 —— 用反解式 x = y ÷ [α − (α−1)y]：</div></div>
+  <div class="formula">
+    <span class="row">x<sub>1</sub> = <span class="frac"><span class="num">y<sub>1</sub></span><span class="den">α − (α − 1) y<sub>1</sub></span></span> = <span class="frac"><span class="num">0.9005</span><span class="den">2 − 1 × 0.9005</span></span></span>
+    <span class="row">= <span class="frac"><span class="num">0.9005</span><span class="den">1.0995</span></span> = <b>0.8190</b></span>
+  </div>
+  <div class="step"><span class="k">3</span><div class="t"><b>用精馏段操作线由 x<sub>1</sub> 求 y<sub>2</sub>：</b>「从塔顶数起第二块理论板上上升的蒸气」就是离开第 2 块板的蒸气 y<sub>2</sub>，它和第 1 块板下流的液体 x<sub>1</sub> 之间正好是操作线（下标：y<sub>n+1</sub> 配 x<sub>n</sub>，这里 n = 1）。</div></div>
+  <div class="formula">
+    <span class="row">y<sub>2</sub> = <span class="frac"><span class="num">R</span><span class="den">R + 1</span></span> x<sub>1</sub> + <span class="frac"><span class="num">x<sub>D</sub></span><span class="den">R + 1</span></span></span>
+    <span class="row">= 0.8335 × 0.8190 + 0.150</span>
+    <span class="row">= 0.6826 + 0.150 = 0.8326</span>
+    <span class="row">≈ <b>0.833</b>（保留 4 位：0.8325）</span>
+  </div>
+  <div class="ok"><b>✓ 答案：</b>从塔顶数起第二块理论板上上升的气相组成 <b>y<sub>2</sub> ≈ 0.833</b>（摩尔分率）。</div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 340 352" role="img" aria-label="x-y 图逐板计算阶梯"><line class="g" x1="68.8" y1="310.0" x2="68.8" y2="42.0"/><line class="g" x1="42.0" y1="283.2" x2="310.0" y2="283.2"/><line class="g" x1="95.6" y1="310.0" x2="95.6" y2="42.0"/><line class="g" x1="42.0" y1="256.4" x2="310.0" y2="256.4"/><line class="g" x1="122.4" y1="310.0" x2="122.4" y2="42.0"/><line class="g" x1="42.0" y1="229.6" x2="310.0" y2="229.6"/><line class="g" x1="149.2" y1="310.0" x2="149.2" y2="42.0"/><line class="g" x1="42.0" y1="202.8" x2="310.0" y2="202.8"/><line class="g" x1="176.0" y1="310.0" x2="176.0" y2="42.0"/><line class="g" x1="42.0" y1="176.0" x2="310.0" y2="176.0"/><line class="g" x1="202.8" y1="310.0" x2="202.8" y2="42.0"/><line class="g" x1="42.0" y1="149.2" x2="310.0" y2="149.2"/><line class="g" x1="229.6" y1="310.0" x2="229.6" y2="42.0"/><line class="g" x1="42.0" y1="122.4" x2="310.0" y2="122.4"/><line class="g" x1="256.4" y1="310.0" x2="256.4" y2="42.0"/><line class="g" x1="42.0" y1="95.6" x2="310.0" y2="95.6"/><line class="g" x1="283.2" y1="310.0" x2="283.2" y2="42.0"/><line class="g" x1="42.0" y1="68.8" x2="310.0" y2="68.8"/><line class="ax" x1="42.0" y1="310.0" x2="42.0" y2="42.0"/><line class="ax" x1="42.0" y1="310.0" x2="310.0" y2="310.0"/><line class="dg" x1="42.0" y1="310.0" x2="310.0" y2="42.0"/><text class="tk" x="38.0" y="259.4" text-anchor="end">0.2</text><text class="tk" x="95.6" y="321.0" text-anchor="middle">0.2</text><text class="tk" x="38.0" y="205.8" text-anchor="end">0.4</text><text class="tk" x="149.2" y="321.0" text-anchor="middle">0.4</text><text class="tk" x="38.0" y="152.2" text-anchor="end">0.6</text><text class="tk" x="202.8" y="321.0" text-anchor="middle">0.6</text><text class="tk" x="38.0" y="45.0" text-anchor="end">1</text><text class="tk" x="310.0" y="321.0" text-anchor="middle">1</text><text x="261.5" y="321.0" text-anchor="middle" font-size="9" font-weight="800" fill="#6d28d9">x₁</text><text x="233.1" y="321.0" text-anchor="middle" font-size="9" font-weight="800" fill="#6d28d9">x₂</text><text x="283.3" y="321.0" text-anchor="middle" font-size="9" font-weight="800" fill="#b45309">x_D</text><text x="38.0" y="89.9" text-anchor="end" font-size="9" font-weight="800" fill="#6d28d9">y₂</text><text x="38.0" y="113.5" text-anchor="end" font-size="9" font-weight="800" fill="#94a3b8">y₃</text><text class="al" x="176.0" y="340.0" text-anchor="middle">x（液相中 A 的摩尔分率）</text><text class="al" x="12" y="176" transform="rotate(-90 12 176)" text-anchor="middle">y（气相中 A 的摩尔分率）</text><polyline class="eq" points="42.0,310.0 47.4,299.5 52.7,289.4 58.1,279.7 63.4,270.3 68.8,261.3 74.2,252.6 79.5,244.2 84.9,236.1 90.2,228.2 95.6,220.7 101.0,213.3 106.3,206.3 111.7,199.4 117.0,192.8 122.4,186.3 127.8,180.1 133.1,174.0 138.5,168.1 143.8,162.4 149.2,156.9 154.6,151.5 159.9,146.2 165.3,141.1 170.6,136.2 176.0,131.3 181.4,126.6 186.7,122.1 192.1,117.6 197.4,113.2 202.8,109.0 208.2,104.9 213.5,100.8 218.9,96.9 224.2,93.0 229.6,89.3 235.0,85.6 240.3,82.0 245.7,78.5 251.0,75.1 256.4,71.8 261.8,68.5 267.1,65.3 272.5,62.2 277.8,59.1 283.2,56.1 288.6,53.2 293.9,50.3 299.3,47.5 304.6,44.7 310.0,42.0"/><line class="op" x1="42.0" y1="269.8" x2="283.3" y2="68.7"/><line class="rd" x1="261.5" y1="310.0" x2="261.5" y2="86.9"/><line class="rd" x1="42.0" y1="86.9" x2="233.1" y2="86.9"/><line class="rd" x1="233.1" y1="310.0" x2="233.1" y2="110.5"/><line class="rd" x1="42.0" y1="110.5" x2="233.1" y2="110.5"/><polyline class="stp" points="283.3,68.7 261.5,68.7 261.5,86.9 233.1,86.9"/><polyline class="stpd" points="233.1,86.9 233.1,110.5"/><circle cx="283.3" cy="68.7" r="4.4" fill="#e08a1e" stroke="#fff" stroke-width="1.4"/><circle cx="261.5" cy="86.9" r="7.5" fill="none" stroke="#7c3aed" stroke-opacity=".35" stroke-width="3"/><circle cx="261.5" cy="86.9" r="4.4" fill="#7c3aed" stroke="#fff" stroke-width="1.4"/><circle cx="261.5" cy="68.7" r="3.4" fill="#7c3aed" stroke="#fff" stroke-width="1.2"/><circle cx="233.1" cy="86.9" r="3.4" fill="#7c3aed" stroke="#fff" stroke-width="1.2"/><text class="pl" x="291.3" y="83.7" text-anchor="middle" fill="#8a5300">a</text><text x="256.4" y="56.7" font-size="8.4" font-weight="700" fill="#5b21b6" text-anchor="end">y₁ = x_D</text><text x="268.0" y="80.2" font-size="8" font-weight="800" fill="#5b21b6" text-anchor="middle">①</text><text x="252.0" y="81.9" font-size="8" font-weight="800" fill="#5b21b6" text-anchor="middle">②</text><rect x="162" y="208" width="142" height="62" rx="7" fill="#faf8ff" stroke="#ddd0f7" stroke-width="1"/><text x="168" y="223" font-size="8.4" fill="#12315a">① x<tspan font-size="6.4" dy="1.8">1</tspan><tspan dy="-1.8"> = 0.8190（第1块板）</tspan></text><text x="168" y="239" font-size="8.4" font-weight="800" fill="#5b21b6">② y<tspan font-size="6.4" dy="1.8">2</tspan><tspan dy="-1.8"> = 0.8326 ≈ 0.833</tspan></text><text x="168" y="255" font-size="8.4" fill="#12315a">再下一级：x<tspan font-size="6.4" dy="1.8">2</tspan><tspan dy="-1.8"> = 0.7131</tspan></text></svg>
+    <figcaption class="cap">图 2 · 逐板计算的前两级阶梯：从 a(x<sub>D</sub>, x<sub>D</sub>) 出发 → ① 水平走到平衡线得 x<sub>1</sub> = 0.8190 → ② 竖直到操作线得 <b>y<sub>2</sub> = 0.833</b> → 再水平到平衡线得 x<sub>2</sub> = 0.713（虚线为第 3 级，选看）</figcaption>
+    <div class="legend">
+      <span><i class="ln" style="border-color:#2563eb"></i>平衡线</span>
+      <span><i class="ln" style="border-color:#8ea2b6"></i>对角线 y = x</span>
+      <span><i class="ln" style="border-color:#e08a1e"></i>精馏段操作线 y = 0.8335x + 0.150</span>
+      <span><i class="ln" style="border-color:#7c3aed"></i>阶梯（第 1、2 块板）</span>
+      <span><i class="ln" style="border-color:#94a3b8"></i>读数辅助线</span>
+    </div>
+  </figure>
+
+  <div class="optblock"><span class="pill alt">核验 · 选做</span><b>再往下走一级（本题没问，用来确认阶梯读法没反）：</b><br>
+  第 2 块板平衡：x<sub>2</sub> = y<sub>2</sub> ÷ [α − (α−1)y<sub>2</sub>] = 0.8325 ÷ (2 − 0.8325) = 0.8325 ÷ 1.1675 = 0.7131；<br>
+  再进操作线：y<sub>3</sub> = 0.8335 × 0.7131 + 0.150 = 0.7443 …… 就这样「平衡 → 操作线 → 平衡」一直算到 x<sub>n</sub> ≤ x<sub>W</sub> = 0.0346，数下来就是理论板数（含再沸器，不含全凝器）。</div>
+
+  <div class="tip"><b>下标别配错：</b>「第 2 块理论板上上升的气相」= <b>离开第 2 块板的蒸气 y<sub>2</sub></b>（它上升去第 1 块板）；它不是 x<sub>2</sub>（x<sub>2</sub> 是离开第 2 块板往下流的液体，y<sub>2</sub> 与 x<sub>2</sub> 平衡），也不是 y<sub>1</sub>（y<sub>1</sub> = x<sub>D</sub> 是第 1 块板上升的）。记忆：<b>y<sub>n</sub> 和 x<sub>n</sub> 同号 ↔ 同一块板（平衡）；x<sub>n</sub> 和 y<sub>n+1</sub> 差一号 ↔ 隔一层（操作线）。</b></div>
+
+  <div class="srcbox">
+    <div class="srchd"><span class="fid">dist-f6</span><span class="ft">逐板计算法：全凝器 y<sub>1</sub> = x<sub>D</sub> → 平衡求 x<sub>1</sub> → 精馏段操作线求 y<sub>2</sub> → 平衡求 x<sub>2</sub> ……</span></div>
+    <div class="srcrow">
+      <button type="button" class="th" data-img="IMG_9607" data-cap="教材 p.33 · 1.5.4 理论板层数的计算：1. 逐板计算法 —— 塔顶采用全凝器，y_1 = x_D；由平衡关系由 y_1 求 x_1；再由精馏段操作线 y_2 = R/(R+1)·x_1 + x_D/(R+1) 求 y_2；图 1-19 逐板计算法示意图">
+        <span class="box"><img src="assets/thumbs/book/IMG_9607.webp" data-full="assets/book/IMG_9607.webp" data-k="IMG_9607" alt="教材 p.33 逐板计算法"></span>
+        <span class="tc">教材 p.33<br>逐板计算法</span>
+      </button>
+      <button type="button" class="th" data-img="p26" data-cap="课件 P26 · 逐板计算法流程：全凝器 y_1 = x_D —平衡关系→ x_1 —精操→ y_2 —平衡关系→ x_2 ……；下半页为简捷法（吉利兰图）">
+        <span class="box"><img src="assets/thumbs/pdf/p26.webp" data-full="assets/pdf/p26.webp" data-k="p26" alt="课件 P26 逐板计算流程"></span>
+        <span class="tc">课件 P26<br>逐板流程</span>
+      </button>
+      <button type="button" class="th" data-img="p25" data-cap="课件 P25 · 图解法阶梯：从 x_D 起水平—竖直画阶梯；分凝器、再沸器相当于一块理论板（全凝器不计）">
+        <span class="box"><img src="assets/thumbs/pdf/p25.webp" data-full="assets/pdf/p25.webp" data-k="p25" alt="课件 P25 阶梯图"></span>
+        <span class="tc">课件 P25<br>图解阶梯</span>
+      </button>
+    </div>
+    <div class="srchint">👆 点缩略图看整页原图（可双指放大）</div>
+  </div>
+
+  <div class="srcbox">
+    <div class="srchd"><span class="fid">dist-f2</span><span class="ft">气液平衡方程 y = αx ÷ [1 + (α−1)x] 及反解式 x = y ÷ [α − (α−1)y]（第 ② 问求 x<sub>q</sub>、第 ④ 问求 x<sub>1</sub>、x<sub>2</sub> 都靠它）</span></div>
+    <div class="srcrow">
+      <button type="button" class="th" data-img="IMG_9592" data-cap="教材 p.16 · 气液平衡方程 式(1-13) y = αx/[1 + (α−1)x]；α > 1 可用普通精馏分离，α = 1 不能">
+        <span class="box"><img src="assets/thumbs/book/IMG_9592.webp" data-full="assets/book/IMG_9592.webp" data-k="IMG_9592" alt="教材 p.16 式1-13 气液平衡方程"></span>
+        <span class="tc">教材 p.16<br>式(1-13)</span>
+      </button>
+      <button type="button" class="th" data-img="p05" data-cap="课件 P5 · 4.相对挥发度：红框内汽液相平衡方程式 y/(1−y) = α·x/(1−x)，或 y = αx/[1+(α−1)x]，或 x = y/[α−(α−1)y]">
+        <span class="box"><img src="assets/thumbs/pdf/p05.webp" data-full="assets/pdf/p05.webp" data-k="p05" alt="课件 P5 汽液相平衡方程式"></span>
+        <span class="tc">课件 P5<br>相平衡三形式</span>
+      </button>
+    </div>
+    <div class="srchint">👆 点缩略图看整页原图（可双指放大）</div>
+  </div>
+</section>
+
+<!-- ============ 汇总 ============ -->
+<section class="card" id="s-hui">
+  <h2><span class="no">汇</span>汇总：答案一览 + 复核路径</h2>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th style="width:7%">问</th><th style="width:33%">结果</th><th>依据 / 复核</th></tr>
+    <tr><td class="c">①</td><td><b>x<sub>D</sub> = 0.9005</b>（≈0.90）<br><b>W = 57.8 kmol/h</b><br><b>x<sub>W</sub> = 0.0346</b></td><td>D x<sub>D</sub> = η<sub>D</sub> F x<sub>F</sub> = 38；W = F − D；W x<sub>W</sub> = 2.0。复核：总流量 42.2 + 57.8 = 100 ✓，A 38.0 + 2.0 = 40 ✓</td></tr>
+    <tr><td class="c">②</td><td><b>R<sub>min</sub> = 3.34</b>（3.3365）<br>R = 1.5R<sub>min</sub> = 5.00</td><td>q = 0 → y<sub>q</sub> = 0.40 → x<sub>q</sub> = 0.25 → R<sub>min</sub> = 0.5005 ÷ 0.15。复核：教材式(1-48) 同样得 3.3365 ✓</td></tr>
+    <tr><td class="c">③</td><td><b>y = 0.8335x + 0.150</b></td><td>斜率 R/(R+1) = 0.8335；截距 x<sub>D</sub>/(R+1) = 0.150。复核：x = x<sub>D</sub> 代入得 y = 0.9005 ✓</td></tr>
+    <tr><td class="c">④</td><td><b>y<sub>2</sub> ≈ 0.833</b>（0.8325）</td><td>y<sub>1</sub> = x<sub>D</sub> → x<sub>1</sub> = 0.8190 → y<sub>2</sub> = 0.8335 × 0.8190 + 0.150 = 0.8326 ≈ 0.833</td></tr>
+  </table></div>
+  <p class="note">本题没有读图环节，α 直接给定为 2，所以四问都是唯一确定的值。真正容易丢分的不是算错，而是：q 取错（露点当泡点）、R<sub>min</sub> 里 (x<sub>q</sub>, y<sub>q</sub>) 取错点、第 ④ 问下标配错 —— 见下面「易错」。</p>
+</section>
+
+<!-- ============ 坑 ============ -->
+<section class="card" id="s-keng">
+  <h2><span class="no">坑</span>易错点：考场最容易丢分的地方</h2>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th style="width:5%">#</th><th style="width:26%">易错</th><th style="width:30%">错在哪</th><th>正确做法</th></tr>
+    <tr><td class="c">1</td><td>把「露点进料」当泡点（q = 1）</td><td>q 线画成竖直线 x = x<sub>F</sub>，交点、R<sub>min</sub> 全错</td><td>露点 = 饱和蒸气 = <b>q = 0</b> = q 线是<b>水平线</b> y = x<sub>F</sub>；泡点 = 饱和液体 = q = 1 才是竖直线</td></tr>
+    <tr><td class="c">2</td><td>R<sub>min</sub> 公式里的 (x<sub>q</sub>, y<sub>q</sub>) 取了别的点</td><td>取了 q 线与操作线的交点、或取「操作线与平衡线交点」</td><td>(x<sub>q</sub>, y<sub>q</sub>) = <b>q 线与平衡线</b>的交点</td></tr>
+    <tr><td class="c">3</td><td>求 x<sub>q</sub> 时把 y<sub>q</sub> = 0.40 当 x 直接代正解式</td><td>写成 x = 0.40，或把 0.40 代进 y = αx/(1+x) 当成 x</td><td>用反解式 x = y ÷ [α − (α−1)y] = 0.40 ÷ 1.60 = 0.25；或代回正解式验证 y = 2×0.25 ÷ 1.25 = 0.40 ✓</td></tr>
+    <tr><td class="c">4</td><td>第 ④ 问下标配错</td><td>把「第 2 块板上升的气相」写成 x<sub>2</sub> 或 y<sub>1</sub></td><td>问「第 2 块板上升的气相」= y<sub>2</sub>；y<sub>2</sub> 与 x<sub>1</sub> 用操作线，与 x<sub>2</sub> 用平衡式</td></tr>
+    <tr><td class="c">5</td><td>把全凝器算成一块理论板</td><td>y<sub>1</sub> 与 x<sub>D</sub> 的关系写错</td><td>全凝器不算理论板：y<sub>1</sub> = x<sub>D</sub>；只有分凝器、再沸器各算一块</td></tr>
+    <tr><td class="c">6</td><td>回收率写成 D ÷ F</td><td>分母用了总流量 F</td><td>η<sub>D</sub> = D x<sub>D</sub> ÷ (F x<sub>F</sub>)，分母是「进料里 A 的量」</td></tr>
+    <tr><td class="c">7</td><td>x<sub>D</sub> 一会儿 0.90 一会儿 0.9005</td><td>中间量来回圆整，第三位小数对不上</td><td>中间量保留 4 位（0.9005、3.3365、5.0047），最后再圆整；或者明确「先圆 x<sub>D</sub> = 0.90」一路用到底</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ 公式出处一览 ============ -->
+<section class="card" id="s-src">
+  <h2><span class="no">源</span>站内公式 → 出处原图一览</h2>
+  <p class="lead">本页 6 组公式全部取自复习站「必考核心」，每组公式的原图出处（教材页 / 课件页）都已内嵌在上面对应的卡片里，点缩略图即可看整页。汇总如下：</p>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th style="width:14%">站内编号</th><th style="width:38%">公式</th><th style="width:24%">教材</th><th>课件</th></tr>
+    <tr><td style="white-space:nowrap"><b>dist-f1</b></td><td>F = D + W；F x<sub>F</sub> = D x<sub>D</sub> + W x<sub>W</sub>；η<sub>D</sub> = Dx<sub>D</sub> ÷ (Fx<sub>F</sub>)</td><td>p.28 式(1-28)(1-29)</td><td>P13</td></tr>
+    <tr><td style="white-space:nowrap"><b>dist-f2</b></td><td>y = αx ÷ [1 + (α−1)x]；x = y ÷ [α − (α−1)y]</td><td>p.16 式(1-13)</td><td>P5</td></tr>
+    <tr><td style="white-space:nowrap"><b>dist-f3</b></td><td>q 线 y = [q ÷ (q−1)]x − x<sub>F</sub> ÷ (q−1)；露点进料 q = 0</td><td>p.35 式(1-43)、图 1-21</td><td>P21、P22</td></tr>
+    <tr><td style="white-space:nowrap"><b>dist-f4</b></td><td>R<sub>min</sub> = (x<sub>D</sub> − y<sub>q</sub>) ÷ (y<sub>q</sub> − x<sub>q</sub>)</td><td>p.41 式(1-45)、p.42 式(1-46)~(1-48)</td><td>P29</td></tr>
+    <tr><td style="white-space:nowrap"><b>dist-f5</b></td><td>精馏段 y<sub>n+1</sub> = [R ÷ (R+1)]x<sub>n</sub> + x<sub>D</sub> ÷ (R+1)；R = L ÷ D</td><td>p.29 式(1-30)~(1-32)</td><td>P14、P15</td></tr>
+    <tr><td style="white-space:nowrap"><b>dist-f6</b></td><td>逐板计算：全凝器 y<sub>1</sub> = x<sub>D</sub> → 平衡求 x<sub>1</sub> → 操作线求 y<sub>2</sub></td><td>p.33 图 1-19</td><td>P25、P26</td></tr>
+  </table></div>
+</section>
+
+<footer class="foot">
+  <p><b>公式口径：</b>全部按《化工原理（下册）》期末复习工作台「必考核心」—— F = D + W、F x<sub>F</sub> = D x<sub>D</sub> + W x<sub>W</sub>、η<sub>D</sub> = D x<sub>D</sub> ÷ (F x<sub>F</sub>)、y = αx ÷ [1+(α−1)x]、q 线 y = [q ÷ (q−1)]x − x<sub>F</sub> ÷ (q−1)、R<sub>min</sub> = (x<sub>D</sub> − y<sub>q</sub>) ÷ (y<sub>q</sub> − x<sub>q</sub>)、精馏段 y = [R ÷ (R+1)]x + x<sub>D</sub> ÷ (R+1)。</p>
+  <p><b>说明：</b>教材 p.42 的式(1-48)（饱和蒸气进料的 R<sub>min</sub> 解析式）与采出率式 D/F = (x<sub>F</sub> − x<sub>W</sub>) ÷ (x<sub>D</sub> − x<sub>W</sub>) 站里没有列为必考核心，本页只把它们放在「核验 · 选做」里用来验算，主线不算它们。</p>
+  <p><b>原图出处：</b>教材 p.16 / 28 / 29 / 33 / 35 / 41 / 42，课件 P5 / 13 / 14 / 15 / 21 / 22 / 25 / 26 / 29（均为复习站所拍原图，本页已内嵌，点缩略图看整页并放大）。</p>
+  <p><b>站内出处：</b><a href="https://dook683a.github.io/huagong-yuanli-fpokn2/" target="_blank" rel="noopener">化工原理 · 期末复习工作台</a></p>
+</footer>
+
+</div>
+
+<div id="lb" aria-hidden="true">
+  <div class="lbtop"><span>原图出处 · 整页大图（点图片或空白处关闭）</span><button type="button" class="lbx" id="lb-x" aria-label="关闭">✕</button></div>
+  <img id="lb-img" alt="出处原图">
+  <div class="lbcap" id="lb-cap"></div>
+</div>
+
+<script>
+var IMG = null;
+(function () {
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+  function open(src, cap) { lbImg.src = src; lbCap.textContent = cap || ''; lb.classList.add('on'); document.body.style.overflow = 'hidden'; }
+  function close() { lb.classList.remove('on'); lbImg.removeAttribute('src'); document.body.style.overflow = ''; }
+  document.querySelectorAll('.th').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var im = b.querySelector('img');
+      var fk = im.getAttribute('data-fk');
+      var src = im.getAttribute('data-full') || (fk && IMG && IMG[fk]) || im.getAttribute('src');
+      open(src, b.getAttribute('data-cap'));
+    });
+  });
+  document.getElementById('lb-x').addEventListener('click', close);
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target === lbImg) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+</body>
+</html>
